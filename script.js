@@ -7,7 +7,7 @@
 const CHECKOUT_URL = "https://lastlink.com/p/C7016C4E5/checkout-payment";
 
 /* 2. Opcional: ID do Meta Pixel. Deixe vazio para não carregar nada. */
-const META_PIXEL_ID = "";
+const META_PIXEL_ID = "1168979195831354";
 
 (function () {
   "use strict";
@@ -25,6 +25,9 @@ const META_PIXEL_ID = "";
       link.href = CHECKOUT_URL;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
+      link.addEventListener("click", function () {
+        if (typeof window.fbq === "function") window.fbq("track", "InitiateCheckout");
+      });
     });
   } else {
     checkoutLinks.forEach(function (link) {
