@@ -4,7 +4,7 @@
 
 /* 1. Cole aqui o link do seu checkout (Kiwify, Hotmart, Tynk etc.).
       Enquanto estiver vazio, os botões de compra rolam para a oferta. */
-const CHECKOUT_URL = "";
+const CHECKOUT_URL = "https://lastlink.com/p/C7016C4E5/checkout-payment";
 
 /* 2. Opcional: ID do Meta Pixel. Deixe vazio para não carregar nada. */
 const META_PIXEL_ID = "";
