@@ -379,6 +379,16 @@ em{font-style:italic;color:var(--gold)}
 .shift-card .after{color:var(--cream)}
 .shift-arrow{display:block;color:var(--gold);font-size:18px;margin-top:16px}
 
+/* PROOF */
+.proof{background:var(--ink);border-block:1px solid var(--line-soft)}
+.proof-wrap{display:flex;justify-content:center}
+.proof-quote{max-width:760px;padding:clamp(28px,4vw,44px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));position:relative}
+.proof-mark{position:absolute;top:6px;left:22px;font-family:var(--serif);font-size:64px;line-height:1;color:var(--gold);opacity:.35}
+.proof-quote p{font-family:var(--serif);font-size:clamp(19px,2.4vw,25px);line-height:1.42;letter-spacing:-.01em;color:var(--cream);margin:12px 0 22px}
+.proof-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.proof-stars{color:var(--gold);font-size:13px;letter-spacing:.22em}
+.proof-name{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#a89e8f}
+
 /* OFFER */
 .offer{
   background:
