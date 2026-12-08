@@ -161,6 +161,76 @@ function onScroll() {
     clarityEvent("Landing_View");
   }
 
+
+  /* ---------- VSL: autoplay silencioso, som no clique ---------- */
+  const vsl = document.getElementById("vslVideo");
+  const vslBtn = document.getElementById("vslPlay");
+  const vslSeen = { at: 0, play: false, quarter: false, half: false };
+  if (vsl && vslBtn) {
+    const hideBtn = function () { vslBtn.classList.add("is-hidden"); };
+    const showBtn = function () { vslBtn.classList.remove("is-hidden"); };
+
+    vsl.addEventListener("playing", function () {
+      hideBtn();
+      if (!vslSeen.play) {
+        vslSeen.play = true;
+        vslSeen.at = Date.now();
+        if (typeof window.fbq === "function") window.fbq("trackCustom", "VSL_Play", { at: Math.round(vsl.currentTime) });
+        claritySet("vsl_played", "true");
+        clarityEvent("VSL_Play");
+      }
+    });
+    vsl.addEventListener("pause", showBtn);
+    vsl.addEventListener("error", showBtn);
+
+    vsl.addEventListener("timeupdate", function () {
+      if (!vsl.duration) return;
+      const pct = vsl.currentTime / vsl.duration;
+      if (pct >= 0.25 && !vslSeen.quarter) {
+        vslSeen.quarter = true;
+        if (typeof window.fbq === "function") window.fbq("trackCustom", "VSL_25", {});
+        clarityEvent("VSL_25");
+      }
+      if (pct >= 0.5 && !vslSeen.half) {
+        vslSeen.half = true;
+        if (typeof window.fbq === "function") window.fbq("trackCustom", "VSL_50", {});
+        clarityEvent("VSL_50");
+      }
+    });
+
+    const vslSound = document.getElementById("vslSound");
+    function enableSound() {
+      vsl.muted = false;
+      vsl.volume = 0.9;
+      vsl.controls = true;
+      vsl.loop = false;
+      if (vslSound) vslSound.classList.add("is-hidden");
+      const p = vsl.play();
+      if (p && p.catch) p.catch(function () { vsl.muted = true; vsl.play().catch(function () {}); });
+      if (!vsl.dataset.soundTracked) {
+        vsl.dataset.soundTracked = "1";
+        if (typeof window.fbq === "function") window.fbq("trackCustom", "VSL_Sound_On", {});
+        clarityEvent("VSL_Sound_On");
+      }
+    }
+    vslBtn.addEventListener("click", enableSound);
+    if (vslSound) vslSound.addEventListener("click", enableSound);
+
+    /* autoplay sem som quando entra na tela (economiza dados fora dela) */
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            if (!vslSeen.play) { vsl.muted = true; vsl.play().catch(function () {}); }
+          } else if (vslSeen.play && !vsl.paused && vsl.muted) {
+            vsl.pause();
+          }
+        });
+      }, { threshold: 0.45 });
+      io.observe(vsl);
+    }
+  }
+
   /* ---------- ano do rodapé ---------- */
   const year = document.querySelector(".copyright");
   if (year) {
